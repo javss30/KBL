@@ -306,10 +306,10 @@
     .teddy-audio-hint {
       position: absolute;
       z-index: 30;
-      top: 30%;
-      left: calc(100% + 6px);
+      top: 50%;
+      left: calc(100% + 8px);
       max-width: min(160px, 38vw);
-      padding: 8px 12px;
+      padding: 8px 13px;
       border: 1px solid rgba(179, 150, 89, .75);
       border-radius: 999px;
       background: rgba(255, 255, 255, .96);
@@ -320,17 +320,31 @@
       line-height: 1.25;
       text-align: center;
       white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
+      opacity: 1;
+      visibility: visible;
       transform: translateY(6px);
-      transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
-      pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease, visibility .3s ease, scale .3s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .teddy-audio-hint.is-visible {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
+    }
+
+    .teddy-audio-hint:hover { scale: 1.06; }
+    .teddy-audio-hint:focus-visible {
+      outline: 3px solid rgba(179, 150, 89, .55);
+      outline-offset: 3px;
+    }
+
+    .teddy-audio-hint.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px) scale(.94);
+      pointer-events: none;
     }
 
     /* Teddy play/pause feedback: golden halo pulse while the theme song is playing */
@@ -369,7 +383,7 @@
 
     @media (max-width: 520px) {
       .teddy-audio-hint {
-        top: 24%;
+        top: 50%;
         right: 100%;
         left: auto;
         max-width: 35vw;
@@ -869,6 +883,14 @@
       transition: max-height 0.7s ease, opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.7s;
     }
 
+    /* Center the reveal message and calendar action under the machine body,
+       accounting for the lever that extends from its right side. */
+    .save-date-machine #saveDateInstructions,
+    .save-date-machine #saveDateCalendar {
+      position: relative;
+      left: clamp(-24px, -6vw, -16px);
+    }
+
     .save-date-calendar.is-revealed {
       max-height: 7rem;
       opacity: 1;
@@ -999,7 +1021,7 @@
       user-select: none;
     }
 
-    /* Tappable location pins (open Google Maps) — pop bigger, then settle back */
+    /* Location pins gently bounce to draw attention to the map links. */
     .party-details .loc-pin {
       display: inline-flex;
       align-items: center;
@@ -1008,11 +1030,19 @@
       cursor: pointer;
       transform-origin: center;
       transition: color 0.25s ease;
+      animation: pdPinBounce 1.5s ease-in-out infinite;
       -webkit-tap-highlight-color: transparent;
     }
     .party-details .loc-pin:hover,
     .party-details .loc-pin:focus-visible {
       color: #b62626;
+    }
+
+    @keyframes pdPinBounce {
+      0%, 55%, 100% { transform: translateY(0); }
+      70% { transform: translateY(-7px); }
+      82% { transform: translateY(0); }
+      91% { transform: translateY(-3px); }
     }
 
     @keyframes pdPinPop {
@@ -1021,7 +1051,7 @@
       70%  { transform: scale(0.88); }
       100% { transform: scale(1); }
     }
-    .party-details .loc-pin.pd-pop { animation: pdPinPop 0.6s ease-in-out; }
+    .party-details .loc-pin.pd-pop { animation: pdPinBounce 1.5s ease-in-out infinite, pdPinPop 0.6s ease-in-out; }
 
     /* ================================================================= */
     /* 3D Milestone Coverflow Gallery (swipe / drag left & right)         */
@@ -2418,9 +2448,10 @@
               <img src="TEDDY-removebg-preview.png" alt="" draggable="false"
                 class="w-full h-full object-contain drop-shadow-md" />
             </button>
-            <span id="teddy-audio-hint" class="teddy-audio-hint" role="status" aria-hidden="true">
-              Click me to play the song
-            </span>
+            <button id="teddy-audio-hint" class="teddy-audio-hint" type="button"
+              onclick="toggleAudioPlayback()" aria-label="Click here to play the song">
+              Tap the Bear
+            </button>
           </div>
 
           <!-- Inner Circular Photo Frame for Baby Koa's Exact Hero Photograph (Photo 1) -->
@@ -3264,7 +3295,7 @@
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/75 border border-gold/40 shadow-sm mb-3">
             <span class="text-gold text-xs">✦</span>
             <span class="env-cinzel text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] text-blue-gray uppercase">
-              Koa Ford Amistad • Christening
+              Koa Ford • Christening
             </span>
             <span class="text-gold text-xs">✦</span>
           </div>
@@ -3339,7 +3370,7 @@
                       </svg>
                     </div>
                     <p class="env-cinzel text-[10px] tracking-[0.24em] text-[#8c6d1f] uppercase">Christening &amp; Baptism of</p>
-                    <h3 class="env-cinzel text-lg sm:text-xl font-bold tracking-[0.12em] text-deep-slate mt-0.5">KOA FORD AMISTAD</h3>
+                    <h3 class="env-cinzel text-lg sm:text-xl font-bold tracking-[0.12em] text-deep-slate mt-0.5">KOA FORD CUIZON AMISTAD</h3>
                     <div class="flex items-center gap-2 my-2 w-40">
                       <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#d4af37]"></span>
                       <span class="text-[#d4af37] text-xs">✦</span>
@@ -3412,11 +3443,11 @@
                       </fieldset>
 
                       <div class="rounded-xl bg-[#fdf8ec] border border-[#d4af37]/45 p-3 text-center">
-                        <p class="text-[11.5px] leading-relaxed text-[#6b5620] font-medium">
+                        <p class="text-[11.5px] leading-relaxed text-red-600 font-medium">
                           Kindly note that this invitation is exclusively for the invited guest(s). Strictly no plus ones or additional guests, as seating is limited. We appreciate your understanding.
                         </p>
                         <p class="env-cinzel text-[9.5px] tracking-[0.15em] text-[#9e7b1c] uppercase mt-1.5">
-                          Kindly respond on or before November 25, 2026
+                          Kindly respond on or before November 30, 2026
                         </p>
                       </div>
 
@@ -3567,13 +3598,13 @@
           <form id="guestbook-form" class="space-y-4">
             <div>
               <label for="gb-name" class="block text-xs font-semibold text-deep-slate mb-1.5">Your name</label>
-              <input type="text" id="gb-name" required minlength="2" maxlength="120" placeholder="e.g., Ninong Edwin & Ninang Gaile"
+              <input type="text" id="gb-name" required minlength="2" maxlength="120" placeholder="e.g., Ninong Java & Ninang Rowbie"
                 class="w-full px-4 py-3 rounded-xl bg-ivory/70 border border-baby/80 focus:border-gold outline-none text-sm text-deep-slate" />
             </div>
 
             <div>
               <label for="gb-message" class="block text-xs font-semibold text-deep-slate mb-1.5">Your message</label>
-              <textarea id="gb-message" rows="3" required maxlength="1000" placeholder="Write a blessing or prayer for Koa Ford Amistad..."
+              <textarea id="gb-message" rows="3" required maxlength="1000" placeholder="Write a blessing or prayer for Koa Ford..."
                 class="w-full px-4 py-3 rounded-xl bg-ivory/70 border border-baby/80 focus:border-gold outline-none text-sm text-deep-slate resize-none"></textarea>
             </div>
 
@@ -3950,8 +3981,6 @@
         }
         document.body.classList.remove('overflow-hidden');
         setTimeout(initScratchCard, 120);
-        scheduleTeddyAudioHint();
-
         if (paper) {
           paper.classList.add('is-fading');
           paper.setAttribute('aria-hidden', 'true');
@@ -3984,49 +4013,17 @@
      *    policy), and the button keeps its aria state in sync for screen readers.
      */
     let isMusicPlaying = false;
-    let teddyAudioHintTimer = null;
-    let teddyHintTextTimer = null;
-    let teddyAudioHintDismissed = false;
     let themeSongUserStarted = false;
-
-    const TEDDY_HINT_TEXT = 'Click me to play the song';
 
     function getThemeSong() {
       return document.getElementById('koa-theme-song');
     }
 
-    function setTeddyHintText(text) {
-      const hint = document.getElementById('teddy-audio-hint');
-      if (hint) hint.textContent = text;
-    }
-
-    function hideTeddyAudioHint() {
+    function updateTeddyHint() {
       const hint = document.getElementById('teddy-audio-hint');
       if (!hint) return;
-      hint.classList.remove('is-visible');
-      hint.setAttribute('aria-hidden', 'true');
-    }
-
-    function showTeddyAudioHint(text, duration) {
-      const hint = document.getElementById('teddy-audio-hint');
-      if (!hint) return;
-      setTeddyHintText(text);
-      hint.classList.add('is-visible');
-      hint.setAttribute('aria-hidden', 'false');
-      if (teddyHintTextTimer) clearTimeout(teddyHintTextTimer);
-      teddyHintTextTimer = setTimeout(() => {
-        hideTeddyAudioHint();
-        setTeddyHintText(TEDDY_HINT_TEXT);
-      }, duration);
-    }
-
-    function scheduleTeddyAudioHint() {
-      if (teddyAudioHintDismissed || isMusicPlaying) return;
-      if (teddyAudioHintTimer) clearTimeout(teddyAudioHintTimer);
-      teddyAudioHintTimer = setTimeout(() => {
-        if (teddyAudioHintDismissed || isMusicPlaying) return;
-        showTeddyAudioHint(TEDDY_HINT_TEXT, 9000);
-      }, 60000);
+      hint.classList.toggle('is-hidden', isMusicPlaying);
+      hint.setAttribute('aria-label', isMusicPlaying ? 'Click here to pause the song' : 'Click here to play the song');
     }
 
     function updateAudioUI() {
@@ -4039,6 +4036,7 @@
       );
       teddyButton.title = isMusicPlaying ? 'Pause the song' : 'Play the song';
       teddyButton.classList.toggle('is-playing', isMusicPlaying);
+      updateTeddyHint();
     }
 
     function startThemeSong() {
@@ -4063,24 +4061,11 @@
     }
 
     function toggleAudioPlayback() {
-      teddyAudioHintDismissed = true;
-      if (teddyAudioHintTimer) {
-        clearTimeout(teddyAudioHintTimer);
-        teddyAudioHintTimer = null;
-      }
-      if (teddyHintTextTimer) {
-        clearTimeout(teddyHintTextTimer);
-        teddyHintTextTimer = null;
-      }
-
       if (isMusicPlaying) {
         stopThemeSong();
-        hideTeddyAudioHint();
-        setTeddyHintText(TEDDY_HINT_TEXT);
       } else {
         themeSongUserStarted = true;
         startThemeSong();
-        showTeddyAudioHint('Now playing ♪', 3200);
       }
     }
 
@@ -4093,7 +4078,6 @@
       song.addEventListener('error', () => {
         isMusicPlaying = false;
         updateAudioUI();
-        if (themeSongUserStarted) showTeddyAudioHint('Song unavailable', 4000);
       });
     })();
 
