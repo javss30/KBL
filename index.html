@@ -883,14 +883,6 @@
       transition: max-height 0.7s ease, opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.7s;
     }
 
-    /* Center the reveal message and calendar action under the machine body,
-       accounting for the lever that extends from its right side. */
-    .save-date-machine #saveDateInstructions,
-    .save-date-machine #saveDateCalendar {
-      position: relative;
-      left: clamp(-24px, -6vw, -16px);
-    }
-
     .save-date-calendar.is-revealed {
       max-height: 7rem;
       opacity: 1;
@@ -2139,6 +2131,38 @@
       .env-anim-teddy, .env-anim-star, .env-anim-cloud-a, .env-anim-cloud-b,
       .env-seal-btn, .env-sparkle { animation: none !important; }
     }
+
+    /* Readable, naturally cased invitation quote across screen sizes. */
+    #blessing-quote,
+    #closing-quote {
+      width: min(100%, 56ch);
+      margin-inline: auto;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.55;
+      text-transform: none;
+      text-wrap: pretty;
+    }
+
+    @media (max-width: 480px) {
+      #blessing-quote,
+      #closing-quote {
+        width: 100%;
+        font-size: clamp(1rem, 4.4vw, 1.2rem);
+        line-height: 1.5;
+      }
+    }
+
+    #env-guest-policy {
+      color: #b42318;
+      font-size: clamp(0.75rem, 2.6vw, 0.875rem);
+      font-weight: 700;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-powder selection:text-deep-slate">
@@ -2515,7 +2539,7 @@
           <p id="display-parents" class="font-serif text-xl sm:text-2xl font-semibold text-deep-slate mb-4">
             Cuizon - Amistad
           </p>
-          <p class="font-serif italic text-2xl sm:text-3xl text-deep-slate/90 leading-relaxed">
+          <p id="blessing-quote" class="font-serif italic text-2xl sm:text-3xl text-deep-slate/90 leading-relaxed">
             “A beautiful blessing deserves to be shared with the people we hold dear. As Koa takes his first steps in faith, we would love for you to be there to witness this meaningful moment and fill the day with love, prayers, and happy memories.”
           </p>
         </div>
@@ -2828,7 +2852,7 @@
                 <polyline points="12 7 12 12 15.5 14" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <span class="text-xs sm:text-sm font-extrabold tracking-[0.14em] text-[#3c546e]">
-                10:00 AM
+                11:00 AM
               </span>
             </div>
           </div>
@@ -3443,7 +3467,7 @@
                       </fieldset>
 
                       <div class="rounded-xl bg-[#fdf8ec] border border-[#d4af37]/45 p-3 text-center">
-                        <p class="text-[11.5px] leading-relaxed text-red-600 font-medium">
+                        <p id="env-guest-policy" class="text-[11.5px] leading-relaxed text-red-600 font-medium">
                           Kindly note that this invitation is exclusively for the invited guest(s). Strictly no plus ones or additional guests, as seating is limited. We appreciate your understanding.
                         </p>
                         <p class="env-cinzel text-[9.5px] tracking-[0.15em] text-[#9e7b1c] uppercase mt-1.5">
@@ -3673,7 +3697,7 @@
             <p class="text-xs sm:text-sm text-blue-gray mt-2">Click the red lever to SAVE the celebration date</p>
           </div>
 
-          <div class="relative flex items-center justify-center select-none mx-auto max-w-full pr-6 sm:pr-8">
+          <div class="relative flex items-center justify-center select-none mx-auto max-w-full pl-3">
             <div class="slot-chassis w-[238px] min-[375px]:w-[262px] sm:w-[300px] rounded-t-[130px] sm:rounded-t-[150px] rounded-b-[24px] sm:rounded-b-[28px] pt-6 sm:pt-7 pb-5 sm:pb-6 px-4 sm:px-5 relative z-20">
               <div class="border-2 border-[#e5c97b]/70 rounded-t-[112px] sm:rounded-t-[130px] rounded-b-[16px] sm:rounded-b-[18px] p-3.5 sm:p-4 bg-white/15 backdrop-blur-[1px]">
                 <div class="text-center mb-2.5 sm:mb-3">
@@ -3732,7 +3756,7 @@
           </div>
         </div>
 
-        <p class="mt-6 font-serif italic text-2xl sm:text-3xl text-deep-slate leading-relaxed">
+        <p id="closing-quote" class="mt-6 font-serif italic text-2xl sm:text-3xl text-deep-slate leading-relaxed">
           “Our hearts are filled with gratitude for having you share in Koa’s christening. Thank you for being part of this beautiful beginning”
         </p>
 
@@ -4144,7 +4168,7 @@
      * Live countdown to Koa's Christening.
      */
     function tickCountdown() {
-      const diff = new Date('2026-12-05T10:00:00').getTime() - Date.now();
+      const diff = new Date('2026-12-05T11:00:00+08:00').getTime() - Date.now();
       const numbers = document.getElementById('countdown-numbers');
       const done = document.getElementById('countdown-done');
 
