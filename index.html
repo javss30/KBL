@@ -2212,6 +2212,60 @@
     #host-delete-modal:not(.hidden) { animation: hostConfirmFade .18s ease-out both; }
     #host-delete-modal:not(.hidden) #host-delete-card { animation: hostConfirmPop .2s ease-out both; }
 
+    @media (max-width: 640px) {
+      #host-rsvp-table { display: block; width: 100%; }
+      #host-rsvp-table thead { display: none; }
+      #host-rsvp-table tbody {
+        display: grid;
+        gap: .625rem;
+        padding: .625rem;
+      }
+      #host-rsvp-table tbody tr {
+        display: grid;
+        grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+        grid-template-areas:
+          "select name action"
+          "select status action"
+          "select date action";
+        align-items: center;
+        min-width: 0;
+        padding: .45rem;
+        border: 1px solid rgba(220, 234, 247, .9);
+        border-radius: 1rem;
+        background: #fff;
+      }
+      #host-rsvp-table tbody td {
+        min-width: 0;
+        padding: .25rem .4rem;
+        overflow-wrap: anywhere;
+      }
+      #host-rsvp-table tbody td:nth-child(1) { grid-area: select; }
+      #host-rsvp-table tbody td:nth-child(2) { grid-area: name; }
+      #host-rsvp-table tbody td:nth-child(3) { grid-area: status; }
+      #host-rsvp-table tbody td:nth-child(4) { grid-area: date; }
+      #host-rsvp-table tbody td:nth-child(5) {
+        grid-area: action;
+        padding: 0;
+        text-align: center;
+      }
+      #host-rsvp-table tbody td:nth-child(1) input {
+        width: 1.15rem;
+        height: 1.15rem;
+      }
+      #host-rsvp-table tbody td:nth-child(3) span {
+        display: inline-flex;
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.25;
+      }
+      #host-rsvp-table .host-delete-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+      #host-rsvp-viewport { max-height: 55vh; }
+      #host-message-viewport { max-height: 55vh; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .host-delete-btn, .host-delete-btn:hover, .host-row-deleting {
         transition: none;
@@ -3860,17 +3914,17 @@
   </div>
 
   <!-- HOST RSVP DASHBOARD -->
-  <div id="host-modal" class="hidden fixed inset-0 z-50 bg-deep-slate/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+  <div id="host-modal" class="hidden fixed inset-0 z-50 bg-deep-slate/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
     onclick="if (event.target === this) closeHostDashboardModal()">
-    <div class="bg-ivory rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-gold shadow-2xl my-auto"
+    <div id="host-dashboard-card" class="bg-ivory rounded-3xl max-w-2xl w-full p-4 sm:p-8 border border-gold shadow-2xl my-auto"
       onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between pb-4 border-b border-powder">
-        <div>
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-powder">
+        <div class="min-w-0">
           <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-bold">Amistad Family Admin</span>
-          <h3 class="font-display text-xl font-semibold text-deep-slate">Host RSVP Management & Guest Book Management</h3>
+          <h3 class="break-words font-display text-lg leading-tight font-semibold text-deep-slate sm:text-xl">Host RSVP Management & Guest Book Management</h3>
         </div>
         <button type="button" onclick="closeHostDashboardModal()" aria-label="Close host dashboard"
-          class="p-1.5 rounded-full hover:bg-powder text-blue-gray">
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-powder text-blue-gray">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
           </svg>
@@ -3893,25 +3947,25 @@
 
       <div id="host-panel" class="hidden pt-5 space-y-5">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div class="inline-flex w-fit max-w-full flex-wrap gap-1 rounded-full bg-powder/60 p-1" role="tablist" aria-label="Host dashboard sections">
+          <div class="grid w-full max-w-[420px] grid-cols-2 gap-1 rounded-full bg-powder/60 p-1 sm:inline-flex sm:w-fit sm:max-w-full sm:flex-wrap" role="tablist" aria-label="Host dashboard sections">
             <button type="button" id="host-tab-rsvps" role="tab" aria-selected="true" aria-controls="host-rsvp-section"
               onclick="switchHostSection('rsvps')"
-              class="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-2 text-xs font-bold text-deep-slate">
+              class="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center justify-center gap-1 rounded-full bg-white px-2 py-2 text-[10px] font-bold leading-tight text-deep-slate sm:flex sm:shrink-0 sm:gap-1.5 sm:whitespace-nowrap sm:px-3 sm:text-xs">
               <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <circle cx="9" cy="8" r="3"/>
                 <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 2.5 4.3V19" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span>RSVP Responses</span>
+              <span class="min-w-0 whitespace-normal text-center sm:whitespace-nowrap">RSVP Responses</span>
               <span id="host-rsvp-tab-count" class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-powder px-1 text-[10px] leading-none">0</span>
             </button>
             <button type="button" id="host-tab-messages" role="tab" aria-selected="false" aria-controls="host-message-section"
               onclick="switchHostSection('messages')"
-              class="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-bold text-blue-gray">
+              class="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center justify-center gap-1 rounded-full px-2 py-2 text-[10px] font-bold leading-tight text-blue-gray sm:flex sm:shrink-0 sm:gap-1.5 sm:whitespace-nowrap sm:px-3 sm:text-xs">
               <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M5 5.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M7.5 10h9M7.5 14h6" stroke-linecap="round"/>
               </svg>
-              <span>Guest Book Messages</span>
+              <span class="min-w-0 whitespace-normal text-center sm:whitespace-nowrap">Guest Book Messages</span>
               <span id="host-message-tab-count" class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-white/70 px-1 text-[10px] leading-none">0</span>
             </button>
           </div>
@@ -3970,8 +4024,8 @@
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-powder max-h-64 overflow-x-auto overflow-y-auto">
-            <table class="w-full table-fixed text-left border-collapse text-sm">
+          <div id="host-rsvp-viewport" class="bg-white rounded-2xl border border-powder max-h-64 overflow-x-auto overflow-y-auto">
+            <table id="host-rsvp-table" class="w-full table-fixed text-left border-collapse text-sm">
               <thead>
                 <tr class="bg-powder/50 text-[11px] uppercase text-deep-slate border-b border-powder">
                   <th class="w-[8%] py-2.5 px-1">
@@ -4000,7 +4054,7 @@
               Refresh messages
             </button>
           </div>
-          <div class="max-h-64 space-y-3 overflow-y-auto rounded-2xl border border-powder bg-white p-3 sm:p-4">
+          <div id="host-message-viewport" class="max-h-64 space-y-3 overflow-y-auto rounded-2xl border border-powder bg-white p-3 sm:p-4">
             <p id="host-message-status" class="hidden py-5 text-center text-xs text-blue-gray" role="status" aria-live="polite"></p>
             <div id="host-message-list" class="space-y-3"></div>
           </div>
@@ -4628,7 +4682,7 @@
       const messagePanel = document.getElementById('host-message-section');
       rsvpTab.setAttribute('aria-selected', String(!showMessages));
       messageTab.setAttribute('aria-selected', String(showMessages));
-      const tabLayout = 'inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-bold';
+      const tabLayout = 'grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center justify-center gap-1 rounded-full px-2 py-2 text-[10px] font-bold leading-tight sm:flex sm:shrink-0 sm:gap-1.5 sm:whitespace-nowrap sm:px-3 sm:text-xs';
       rsvpTab.className = `${tabLayout} ${showMessages ? 'text-blue-gray' : 'bg-white text-deep-slate'}`;
       messageTab.className = `${tabLayout} ${showMessages ? 'bg-white text-deep-slate' : 'text-blue-gray'}`;
       rsvpPanel.classList.toggle('hidden', showMessages);
