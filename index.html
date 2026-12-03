@@ -883,14 +883,6 @@
       transition: max-height 0.7s ease, opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.7s;
     }
 
-    /* Center the reveal message and calendar action under the machine body,
-       accounting for the lever that extends from its right side. */
-    .save-date-machine #saveDateInstructions,
-    .save-date-machine #saveDateCalendar {
-      position: relative;
-      left: clamp(-24px, -6vw, -16px);
-    }
-
     .save-date-calendar.is-revealed {
       max-height: 7rem;
       opacity: 1;
@@ -2139,6 +2131,150 @@
       .env-anim-teddy, .env-anim-star, .env-anim-cloud-a, .env-anim-cloud-b,
       .env-seal-btn, .env-sparkle { animation: none !important; }
     }
+
+    /* Readable, naturally cased invitation quote across screen sizes. */
+    #blessing-quote,
+    #closing-quote {
+      width: min(100%, 56ch);
+      margin-inline: auto;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.55;
+      text-transform: none;
+      text-wrap: pretty;
+    }
+
+    @media (max-width: 480px) {
+      #blessing-quote,
+      #closing-quote {
+        width: 100%;
+        font-size: clamp(1rem, 4.4vw, 1.2rem);
+        line-height: 1.5;
+      }
+    }
+
+    #env-guest-policy {
+      color: #b42318;
+      font-size: clamp(0.75rem, 2.6vw, 0.875rem);
+      font-weight: 700;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    @keyframes hostDeleteWiggle {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-14deg); }
+      75% { transform: rotate(14deg); }
+    }
+
+    @keyframes hostPopIn {
+      from { opacity: 0; transform: scale(.8) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes hostConfirmFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes hostConfirmPop {
+      from { opacity: 0; transform: scale(.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes hostStatBump {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .host-delete-btn {
+      color: #94a3b8;
+      transition: color .18s ease, background-color .18s ease, transform .18s ease;
+    }
+    .host-delete-btn:hover {
+      color: #e11d48;
+      background: #ffe4e6;
+      transform: scale(1.12);
+    }
+    .host-delete-btn:hover svg { animation: hostDeleteWiggle .4s ease-in-out; }
+    .host-delete-btn:active { transform: scale(.9); }
+    .host-bulk-delete { animation: hostPopIn .28s cubic-bezier(.34, 1.56, .64, 1) both; }
+    .host-row-deleting {
+      background: #ffe4e6 !important;
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity .3s ease, transform .3s ease, background-color .3s ease;
+    }
+    .host-stat-bump { animation: hostStatBump .32s ease-in-out; }
+    #host-delete-modal:not(.hidden) { animation: hostConfirmFade .18s ease-out both; }
+    #host-delete-modal:not(.hidden) #host-delete-card { animation: hostConfirmPop .2s ease-out both; }
+
+    @media (max-width: 640px) {
+      #host-rsvp-table { display: block; width: 100%; }
+      #host-rsvp-table thead { display: none; }
+      #host-rsvp-table tbody {
+        display: grid;
+        gap: .625rem;
+        padding: .625rem;
+      }
+      #host-rsvp-table tbody tr {
+        display: grid;
+        grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+        grid-template-areas:
+          "select name action"
+          "select status action"
+          "select date action";
+        align-items: center;
+        min-width: 0;
+        padding: .45rem;
+        border: 1px solid rgba(220, 234, 247, .9);
+        border-radius: 1rem;
+        background: #fff;
+      }
+      #host-rsvp-table tbody td {
+        min-width: 0;
+        padding: .25rem .4rem;
+        overflow-wrap: anywhere;
+      }
+      #host-rsvp-table tbody td:nth-child(1) { grid-area: select; }
+      #host-rsvp-table tbody td:nth-child(2) { grid-area: name; }
+      #host-rsvp-table tbody td:nth-child(3) { grid-area: status; }
+      #host-rsvp-table tbody td:nth-child(4) { grid-area: date; }
+      #host-rsvp-table tbody td:nth-child(5) {
+        grid-area: action;
+        padding: 0;
+        text-align: center;
+      }
+      #host-rsvp-table tbody td:nth-child(1) input {
+        width: 1.15rem;
+        height: 1.15rem;
+      }
+      #host-rsvp-table tbody td:nth-child(3) span {
+        display: inline-flex;
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.25;
+      }
+      #host-rsvp-table .host-delete-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+      #host-rsvp-viewport { max-height: 55vh; }
+      #host-message-viewport { max-height: 55vh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .host-delete-btn, .host-delete-btn:hover, .host-row-deleting {
+        transition: none;
+      }
+      .host-delete-btn:hover svg, .host-bulk-delete, .host-stat-bump,
+      #host-delete-modal:not(.hidden), #host-delete-modal:not(.hidden) #host-delete-card {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-powder selection:text-deep-slate">
@@ -2515,7 +2651,7 @@
           <p id="display-parents" class="font-serif text-xl sm:text-2xl font-semibold text-deep-slate mb-4">
             Cuizon - Amistad
           </p>
-          <p class="font-serif italic text-2xl sm:text-3xl text-deep-slate/90 leading-relaxed">
+          <p id="blessing-quote" class="font-serif italic text-2xl sm:text-3xl text-deep-slate/90 leading-relaxed">
             “A beautiful blessing deserves to be shared with the people we hold dear. As Koa takes his first steps in faith, we would love for you to be there to witness this meaningful moment and fill the day with love, prayers, and happy memories.”
           </p>
         </div>
@@ -2828,7 +2964,7 @@
                 <polyline points="12 7 12 12 15.5 14" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <span class="text-xs sm:text-sm font-extrabold tracking-[0.14em] text-[#3c546e]">
-                10:00 AM
+                11:00 AM
               </span>
             </div>
           </div>
@@ -3443,7 +3579,7 @@
                       </fieldset>
 
                       <div class="rounded-xl bg-[#fdf8ec] border border-[#d4af37]/45 p-3 text-center">
-                        <p class="text-[11.5px] leading-relaxed text-red-600 font-medium">
+                        <p id="env-guest-policy" class="text-[11.5px] leading-relaxed text-red-600 font-medium">
                           Kindly note that this invitation is exclusively for the invited guest(s). Strictly no plus ones or additional guests, as seating is limited. We appreciate your understanding.
                         </p>
                         <p class="env-cinzel text-[9.5px] tracking-[0.15em] text-[#9e7b1c] uppercase mt-1.5">
@@ -3673,7 +3809,7 @@
             <p class="text-xs sm:text-sm text-blue-gray mt-2">Click the red lever to SAVE the celebration date</p>
           </div>
 
-          <div class="relative flex items-center justify-center select-none mx-auto max-w-full pr-6 sm:pr-8">
+          <div class="relative flex items-center justify-center select-none mx-auto max-w-full pl-3">
             <div class="slot-chassis w-[238px] min-[375px]:w-[262px] sm:w-[300px] rounded-t-[130px] sm:rounded-t-[150px] rounded-b-[24px] sm:rounded-b-[28px] pt-6 sm:pt-7 pb-5 sm:pb-6 px-4 sm:px-5 relative z-20">
               <div class="border-2 border-[#e5c97b]/70 rounded-t-[112px] sm:rounded-t-[130px] rounded-b-[16px] sm:rounded-b-[18px] p-3.5 sm:p-4 bg-white/15 backdrop-blur-[1px]">
                 <div class="text-center mb-2.5 sm:mb-3">
@@ -3732,7 +3868,7 @@
           </div>
         </div>
 
-        <p class="mt-6 font-serif italic text-2xl sm:text-3xl text-deep-slate leading-relaxed">
+        <p id="closing-quote" class="mt-6 font-serif italic text-2xl sm:text-3xl text-deep-slate leading-relaxed">
           “Our hearts are filled with gratitude for having you share in Koa’s christening. Thank you for being part of this beautiful beginning”
         </p>
 
@@ -3778,17 +3914,17 @@
   </div>
 
   <!-- HOST RSVP DASHBOARD -->
-  <div id="host-modal" class="hidden fixed inset-0 z-50 bg-deep-slate/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+  <div id="host-modal" class="hidden fixed inset-0 z-50 bg-deep-slate/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
     onclick="if (event.target === this) closeHostDashboardModal()">
-    <div class="bg-ivory rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-gold shadow-2xl my-auto"
+    <div id="host-dashboard-card" class="bg-ivory rounded-3xl max-w-2xl w-full p-4 sm:p-8 border border-gold shadow-2xl my-auto"
       onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between pb-4 border-b border-powder">
-        <div>
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-powder">
+        <div class="min-w-0">
           <span class="text-[10px] uppercase tracking-[0.2em] text-gold-dark font-bold">Amistad Family Admin</span>
-          <h3 class="font-display text-xl font-semibold text-deep-slate">Host RSVP Management</h3>
+          <h3 class="break-words font-display text-lg leading-tight font-semibold text-deep-slate sm:text-xl">Host RSVP Management & Guest Book Management</h3>
         </div>
         <button type="button" onclick="closeHostDashboardModal()" aria-label="Close host dashboard"
-          class="p-1.5 rounded-full hover:bg-powder text-blue-gray">
+          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-powder text-blue-gray">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
           </svg>
@@ -3810,10 +3946,39 @@
       </div>
 
       <div id="host-panel" class="hidden pt-5 space-y-5">
-        <div class="flex justify-end">
-          <button type="button" onclick="signOutHost()" class="text-xs font-semibold text-blue-gray underline">Sign out</button>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="grid w-full max-w-[420px] grid-cols-2 gap-1 rounded-full bg-powder/60 p-1 sm:inline-flex sm:w-fit sm:max-w-full sm:flex-wrap" role="tablist" aria-label="Host dashboard sections">
+            <button type="button" id="host-tab-rsvps" role="tab" aria-selected="true" aria-controls="host-rsvp-section"
+              onclick="switchHostSection('rsvps')"
+              class="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center justify-center gap-1 rounded-full bg-white px-2 py-2 text-[10px] font-bold leading-tight text-deep-slate sm:flex sm:shrink-0 sm:gap-1.5 sm:whitespace-nowrap sm:px-3 sm:text-xs">
+              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="9" cy="8" r="3"/>
+                <path d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 2.5 4.3V19" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="min-w-0 whitespace-normal text-center sm:whitespace-nowrap">RSVP Responses</span>
+              <span id="host-rsvp-tab-count" class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-powder px-1 text-[10px] leading-none">0</span>
+            </button>
+            <button type="button" id="host-tab-messages" role="tab" aria-selected="false" aria-controls="host-message-section"
+              onclick="switchHostSection('messages')"
+              class="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center justify-center gap-1 rounded-full px-2 py-2 text-[10px] font-bold leading-tight text-blue-gray sm:flex sm:shrink-0 sm:gap-1.5 sm:whitespace-nowrap sm:px-3 sm:text-xs">
+              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 5.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.5 10h9M7.5 14h6" stroke-linecap="round"/>
+              </svg>
+              <span class="min-w-0 whitespace-normal text-center sm:whitespace-nowrap">Guest Book Messages</span>
+              <span id="host-message-tab-count" class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-white/70 px-1 text-[10px] leading-none">0</span>
+            </button>
+          </div>
+          <button type="button" onclick="signOutHost()"
+            class="inline-flex min-h-10 items-center justify-center gap-2 self-end rounded-full border border-powder bg-white px-4 py-2 text-xs font-bold text-blue-gray transition hover:bg-powder/40 sm:self-auto">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M10 5H5.5A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19H10M14 8l4 4-4 4M8 12h10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Sign out</span>
+          </button>
         </div>
-        <div class="grid grid-cols-3 gap-3 text-center">
+
+        <div class="grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
           <div class="bg-white rounded-2xl p-3.5 border border-powder">
             <span class="block text-[10px] uppercase font-bold text-blue-gray">Total</span>
             <span id="host-total-count" class="font-display text-2xl font-bold text-deep-slate">0</span>
@@ -3826,44 +3991,102 @@
             <span class="block text-[10px] uppercase font-bold text-amber-700">Declined</span>
             <span id="host-decline-count" class="font-display text-2xl font-bold text-amber-700">0</span>
           </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="inline-flex rounded-full bg-powder/60 p-1">
-            <button type="button" onclick="filterHostTable('ALL')" id="tab-all"
-              class="px-3 py-1 rounded-full text-xs font-bold bg-white text-deep-slate">All</button>
-            <button type="button" onclick="filterHostTable('Joyfully Accept')" id="tab-acc"
-              class="px-3 py-1 rounded-full text-xs font-bold text-blue-gray">Accepted</button>
-            <button type="button" onclick="filterHostTable('Regretfully Decline')" id="tab-dec"
-              class="px-3 py-1 rounded-full text-xs font-bold text-blue-gray">Declined</button>
-          </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="renderHostTable()"
-              class="px-4 py-1.5 rounded-full bg-white border border-powder text-deep-slate text-xs font-bold uppercase tracking-wider">
-              Refresh
-            </button>
-            <button type="button" onclick="downloadCsv()"
-              class="px-4 py-1.5 rounded-full bg-deep-slate text-white text-xs font-bold uppercase tracking-wider">
-              Export CSV
-            </button>
+          <div class="bg-white rounded-2xl border border-[#e7d8b5] p-3.5">
+            <span class="block text-[10px] uppercase font-bold text-[#9c7b3c]">Messages</span>
+            <span id="host-message-count" class="font-display text-2xl font-bold text-[#9c7b3c]">0</span>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-powder overflow-hidden max-h-64 overflow-y-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-powder/50 text-[11px] uppercase text-deep-slate border-b border-powder">
-                <th class="py-2.5 px-4">Guest Name</th>
-                <th class="py-2.5 px-4">Status</th>
-                <th class="py-2.5 px-4">Date</th>
-              </tr>
-            </thead>
-            <tbody id="host-tbody" class="divide-y divide-powder/60"></tbody>
-          </table>
-          <p id="host-empty" class="hidden py-8 text-center text-xs text-blue-gray">No RSVP submissions found.</p>
+        <div id="host-rsvp-section" role="tabpanel" aria-labelledby="host-tab-rsvps" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex rounded-full bg-powder/60 p-1">
+              <button type="button" onclick="filterHostTable('ALL')" id="tab-all"
+                class="px-3 py-1 rounded-full text-xs font-bold bg-white text-deep-slate">All</button>
+              <button type="button" onclick="filterHostTable('Joyfully Accept')" id="tab-acc"
+                class="px-3 py-1 rounded-full text-xs font-bold text-blue-gray">Accepted</button>
+              <button type="button" onclick="filterHostTable('Regretfully Decline')" id="tab-dec"
+                class="px-3 py-1 rounded-full text-xs font-bold text-blue-gray">Declined</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="renderHostTable()"
+                class="px-4 py-1.5 rounded-full bg-white border border-powder text-deep-slate text-xs font-bold uppercase tracking-wider">
+                Refresh
+              </button>
+              <button type="button" onclick="downloadCsv()"
+                class="px-4 py-1.5 rounded-full bg-deep-slate text-white text-xs font-bold uppercase tracking-wider">
+                Export CSV
+              </button>
+              <button type="button" id="host-bulk-delete" onclick="openBulkDeleteConfirmation()"
+                class="hidden px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold uppercase tracking-wider hover:bg-rose-200"
+                aria-live="polite">
+                Delete (0)
+              </button>
+            </div>
+          </div>
+
+          <div id="host-rsvp-viewport" class="bg-white rounded-2xl border border-powder max-h-64 overflow-x-auto overflow-y-auto">
+            <table id="host-rsvp-table" class="w-full table-fixed text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-powder/50 text-[11px] uppercase text-deep-slate border-b border-powder">
+                  <th class="w-[8%] py-2.5 px-1">
+                    <input id="host-select-all" type="checkbox" aria-label="Select all visible guests"
+                      class="accent-rose-600" onchange="toggleAllHostRows(this.checked)" />
+                  </th>
+                  <th class="w-[28%] py-2.5 px-2">Guest Name</th>
+                  <th class="w-[24%] py-2.5 px-2">Status</th>
+                  <th class="w-[24%] py-2.5 px-2">Date</th>
+                  <th class="w-[16%] py-2.5 px-0 text-right text-[9px]">Action</th>
+                </tr>
+              </thead>
+              <tbody id="host-tbody" class="divide-y divide-powder/60"></tbody>
+            </table>
+            <p id="host-empty" class="hidden py-8 text-center text-xs text-blue-gray">No RSVP submissions found.</p>
+          </div>
+        </div>
+
+        <div id="host-message-section" role="tabpanel" aria-labelledby="host-tab-messages" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <input id="host-message-search" type="search" oninput="filterHostGuestbook(this.value)"
+              placeholder="Search guest or message..." aria-label="Search guest book messages"
+              class="min-w-[220px] flex-1 rounded-full border border-powder bg-white px-4 py-2 text-sm text-deep-slate outline-none focus:border-gold" />
+            <button type="button" onclick="renderHostGuestbook()"
+              class="rounded-full border border-powder bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-deep-slate">
+              Refresh messages
+            </button>
+          </div>
+          <div id="host-message-viewport" class="max-h-64 space-y-3 overflow-y-auto rounded-2xl border border-powder bg-white p-3 sm:p-4">
+            <p id="host-message-status" class="hidden py-5 text-center text-xs text-blue-gray" role="status" aria-live="polite"></p>
+            <div id="host-message-list" class="space-y-3"></div>
+          </div>
         </div>
       </div>
     </div>
+  </div>
+
+  <div id="host-delete-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-deep-slate/55 backdrop-blur-sm p-4"
+    role="presentation" onclick="if (event.target === this) closeDeleteConfirmation()">
+    <section id="host-delete-card" role="dialog" aria-modal="true" aria-labelledby="host-delete-title"
+      class="w-full max-w-sm rounded-2xl border border-rose-100 bg-ivory p-6 shadow-2xl"
+      onclick="event.stopPropagation()">
+      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600" aria-hidden="true">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 13h11l1-13M9 7V4h6v3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h4 id="host-delete-title" class="text-center font-display text-xl font-semibold text-deep-slate">Delete item?</h4>
+      <p id="host-delete-message" class="mt-2 text-center text-sm text-blue-gray">This RSVP will be permanently deleted.</p>
+      <p id="host-delete-error" class="hidden mt-3 text-center text-sm text-rose-700" role="alert"></p>
+      <div class="mt-6 flex justify-center gap-3">
+        <button type="button" id="host-delete-cancel" onclick="closeDeleteConfirmation()"
+          class="rounded-full border border-powder bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-deep-slate hover:bg-powder/40">
+          Cancel
+        </button>
+        <button type="button" id="host-delete-confirm" onclick="confirmHostDelete()"
+          class="rounded-full bg-rose-600 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-rose-700">
+          Delete
+        </button>
+      </div>
+    </section>
   </div>
 
   <!-- ===================================================================== -->
@@ -3888,6 +4111,12 @@
     let originalPhotos = { 1: 'pp.png', 2: '', 3: '' };
     let hostFilter = 'ALL';
     let cachedRsvps = [];
+    let cachedHostGuestbookMessages = [];
+    let selectedRsvpIds = new Set();
+    let pendingDeleteIds = [];
+    let pendingDeleteType = 'rsvp';
+    let hostMessageSearch = '';
+    let deleteModalReturnFocus = null;
 
     /**
      * 1. Floating Golden Particles & Twinkling Stars
@@ -4144,7 +4373,7 @@
      * Live countdown to Koa's Christening.
      */
     function tickCountdown() {
-      const diff = new Date('2026-12-05T10:00:00').getTime() - Date.now();
+      const diff = new Date('2026-12-05T11:00:00+08:00').getTime() - Date.now();
       const numbers = document.getElementById('countdown-numbers');
       const done = document.getElementById('countdown-done');
 
@@ -4333,7 +4562,9 @@
 
         if (error) {
           console.error('Supabase RSVP insert failed:', error);
-          envFormErr.textContent = 'We could not save your RSVP. Please try again or contact the host.';
+          const errorCode = error.code ? ` (${error.code})` : '';
+          const errorDetails = error.message || 'Unknown Supabase error.';
+          envFormErr.textContent = `RSVP save failed${errorCode}: ${errorDetails}`;
           envFormErr.classList.remove('hidden');
           envSubmitBtn.disabled = false;
           envSubmitBtnText.textContent = 'CONFIRM MY RSVP';
@@ -4385,6 +4616,7 @@
         gate.classList.add('hidden');
         panel.classList.remove('hidden');
         await renderHostTable();
+        await renderHostGuestbook();
       } else {
         emailInput.focus();
       }
@@ -4423,14 +4655,39 @@
       document.getElementById('host-gate').classList.add('hidden');
       document.getElementById('host-panel').classList.remove('hidden');
       await renderHostTable();
+      await renderHostGuestbook();
     });
 
     async function signOutHost() {
       if (supabaseClient) await supabaseClient.auth.signOut();
       cachedRsvps = [];
+      cachedHostGuestbookMessages = [];
+      selectedRsvpIds.clear();
+      document.getElementById('host-message-count').textContent = '0';
+      document.getElementById('host-message-tab-count').textContent = '0';
+      pendingDeleteIds = [];
+      pendingDeleteType = 'rsvp';
+      switchHostSection('rsvps');
       document.getElementById('host-panel').classList.add('hidden');
       document.getElementById('host-gate').classList.remove('hidden');
       document.getElementById('host-password-input').value = '';
+      updateHostSelectionUi();
+    }
+
+    function switchHostSection(section) {
+      const showMessages = section === 'messages';
+      const rsvpTab = document.getElementById('host-tab-rsvps');
+      const messageTab = document.getElementById('host-tab-messages');
+      const rsvpPanel = document.getElementById('host-rsvp-section');
+      const messagePanel = document.getElementById('host-message-section');
+      rsvpTab.setAttribute('aria-selected', String(!showMessages));
+      messageTab.setAttribute('aria-selected', String(showMessages));
+      const tabLayout = 'grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center justify-center gap-1 rounded-full px-2 py-2 text-[10px] font-bold leading-tight sm:flex sm:shrink-0 sm:gap-1.5 sm:whitespace-nowrap sm:px-3 sm:text-xs';
+      rsvpTab.className = `${tabLayout} ${showMessages ? 'text-blue-gray' : 'bg-white text-deep-slate'}`;
+      messageTab.className = `${tabLayout} ${showMessages ? 'bg-white text-deep-slate' : 'text-blue-gray'}`;
+      rsvpPanel.classList.toggle('hidden', showMessages);
+      messagePanel.classList.toggle('hidden', !showMessages);
+      if (showMessages) renderHostGuestbook();
     }
 
     function filterHostTable(filter) {
@@ -4454,53 +4711,94 @@
       if (!supabaseClient) {
         empty.textContent = 'Supabase is not configured yet.';
         empty.classList.remove('hidden');
+        updateHostSelectionUi();
         return;
       }
 
       const { data, error } = await supabaseClient
         .from('rsvps')
-        .select('guest_name, attendance, created_at')
+        .select('id, guest_name, attendance, created_at')
         .order('created_at', { ascending: false });
 
       if (error) {
         console.error('Supabase RSVP read failed:', error);
         empty.textContent = 'Could not load RSVPs. Check the admin account and table policies.';
         empty.classList.remove('hidden');
+        updateHostSelectionUi();
         return;
       }
 
       cachedRsvps = (data || []).map(item => ({
+        id: item.id,
         name: item.guest_name,
         status: item.attendance,
         date: item.created_at
           ? new Date(item.created_at).toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })
           : ''
       }));
+      const currentIds = new Set(cachedRsvps.map(item => String(item.id)));
+      selectedRsvpIds = new Set([...selectedRsvpIds].filter(id => currentIds.has(id)));
+      renderHostTableFromCache(false);
+    }
+
+    function renderHostTableFromCache(animateStats) {
+      const empty = document.getElementById('host-empty');
+      const tbody = document.getElementById('host-tbody');
       const all = cachedRsvps;
       const accepted = all.filter(r => r.status === 'Joyfully Accept').length;
       const declined = all.filter(r => r.status === 'Regretfully Decline').length;
       const list = hostFilter === 'ALL' ? all : all.filter(r => r.status === hostFilter);
 
-      document.getElementById('host-total-count').textContent = all.length;
-      document.getElementById('host-accept-count').textContent = accepted;
-      document.getElementById('host-decline-count').textContent = declined;
+      [
+        ['host-total-count', all.length],
+        ['host-accept-count', accepted],
+        ['host-decline-count', declined]
+      ].forEach(([id, count]) => {
+        const stat = document.getElementById(id);
+        stat.textContent = count;
+        if (animateStats) {
+          stat.classList.remove('host-stat-bump');
+          void stat.offsetWidth;
+          stat.classList.add('host-stat-bump');
+          stat.addEventListener('animationend', () => stat.classList.remove('host-stat-bump'), { once: true });
+        }
+      });
+      document.getElementById('host-rsvp-tab-count').textContent = all.length;
       tbody.innerHTML = '';
 
       if (!list.length) {
         empty.textContent = 'No RSVP submissions found.';
         empty.classList.remove('hidden');
+        updateHostSelectionUi();
         return;
       }
       empty.classList.add('hidden');
 
       list.forEach(item => {
         const row = document.createElement('tr');
+        row.dataset.rsvpId = String(item.id);
+
+        const selectCell = document.createElement('td');
+        selectCell.className = 'py-2.5 px-1';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'accent-rose-600';
+        checkbox.checked = selectedRsvpIds.has(String(item.id));
+        checkbox.setAttribute('aria-label', `Select ${item.name}`);
+        checkbox.addEventListener('change', () => {
+          const id = String(item.id);
+          if (checkbox.checked) selectedRsvpIds.add(id);
+          else selectedRsvpIds.delete(id);
+          updateHostSelectionUi();
+        });
+        selectCell.appendChild(checkbox);
+
         const nameCell = document.createElement('td');
-        nameCell.className = 'py-2.5 px-4 font-semibold text-deep-slate';
+        nameCell.className = 'py-2.5 px-2 font-semibold text-deep-slate';
         nameCell.textContent = item.name;
 
         const statusCell = document.createElement('td');
-        statusCell.className = 'py-2.5 px-4';
+        statusCell.className = 'py-2.5 px-2';
         const statusPill = document.createElement('span');
         statusPill.className = item.status === 'Joyfully Accept'
           ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800'
@@ -4509,11 +4807,308 @@
         statusCell.appendChild(statusPill);
 
         const dateCell = document.createElement('td');
-        dateCell.className = 'py-2.5 px-4 text-xs text-blue-gray';
+        dateCell.className = 'py-2.5 px-2 text-xs text-blue-gray';
         dateCell.textContent = item.date;
-        row.append(nameCell, statusCell, dateCell);
+
+        const actionCell = document.createElement('td');
+        actionCell.className = 'py-2 px-0 text-right';
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'host-delete-btn inline-flex h-8 w-8 items-center justify-center rounded-full';
+        deleteButton.setAttribute('aria-label', `Delete RSVP for ${item.name}`);
+        deleteButton.innerHTML = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 13h11l1-13M9 7V4h6v3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        deleteButton.addEventListener('click', () => openSingleDeleteConfirmation(item.id));
+        actionCell.appendChild(deleteButton);
+
+        row.append(selectCell, nameCell, statusCell, dateCell, actionCell);
         tbody.appendChild(row);
       });
+      updateHostSelectionUi();
+    }
+
+    async function renderHostGuestbook() {
+      const listEl = document.getElementById('host-message-list');
+      const statusEl = document.getElementById('host-message-status');
+      if (!listEl || !statusEl) return;
+      listEl.innerHTML = '';
+      statusEl.textContent = 'Loading messages...';
+      statusEl.classList.remove('hidden');
+
+      if (!supabaseClient) {
+        document.getElementById('host-message-count').textContent = '—';
+        document.getElementById('host-message-tab-count').textContent = '—';
+        statusEl.textContent = 'Supabase is not configured.';
+        return;
+      }
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('guestbook_messages')
+          .select('id, name, message, created_at')
+          .order('created_at', { ascending: false });
+        if (error) throw error;
+
+        cachedHostGuestbookMessages = (data || []).map(item => ({
+          id: item.id,
+          name: item.name,
+          message: item.message,
+          createdAt: item.created_at,
+          date: item.created_at
+            ? new Date(item.created_at).toLocaleDateString('en-PH', { day: 'numeric', month: 'short', year: 'numeric' })
+            : ''
+        }));
+        renderHostGuestbookFromCache(false);
+      } catch (error) {
+        console.error('Supabase host guestbook read failed:', error);
+        document.getElementById('host-message-count').textContent = '—';
+        document.getElementById('host-message-tab-count').textContent = '—';
+        statusEl.textContent = `Messages could not be loaded${error && error.message ? `: ${error.message}` : '.'}`;
+        statusEl.classList.remove('hidden');
+      }
+    }
+
+    function renderHostGuestbookFromCache(animateStats) {
+      const listEl = document.getElementById('host-message-list');
+      const statusEl = document.getElementById('host-message-status');
+      const count = cachedHostGuestbookMessages.length;
+      const stat = document.getElementById('host-message-count');
+      stat.textContent = count;
+      document.getElementById('host-message-tab-count').textContent = count;
+      if (animateStats) {
+        stat.classList.remove('host-stat-bump');
+        void stat.offsetWidth;
+        stat.classList.add('host-stat-bump');
+        stat.addEventListener('animationend', () => stat.classList.remove('host-stat-bump'), { once: true });
+      }
+
+      const query = hostMessageSearch.trim().toLocaleLowerCase();
+      const messages = cachedHostGuestbookMessages.filter(item =>
+        !query || `${item.name} ${item.message}`.toLocaleLowerCase().includes(query)
+      );
+      listEl.innerHTML = '';
+      if (!messages.length) {
+        statusEl.textContent = count
+          ? 'No messages match your search.'
+          : 'No guest book messages yet.';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+      statusEl.classList.add('hidden');
+
+      messages.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'host-message-card bg-white/95 rounded-2xl p-4 sm:p-5 border border-powder shadow-card-soft';
+        card.dataset.guestbookId = String(item.id);
+
+        const header = document.createElement('div');
+        header.className = 'flex items-start justify-between gap-3';
+        const author = document.createElement('h5');
+        author.className = 'min-w-0 break-words font-display font-bold text-sm text-deep-slate';
+        author.textContent = item.name;
+
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'host-delete-btn inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700';
+        deleteButton.setAttribute('aria-label', `Delete message from ${item.name}`);
+        deleteButton.innerHTML = '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 13h11l1-13M9 7V4h6v3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span>';
+        deleteButton.addEventListener('click', () => openSingleDeleteConfirmation(item.id, 'message'));
+        header.append(author, deleteButton);
+
+        const date = document.createElement('time');
+        date.className = 'mt-1 block text-[11px] text-blue-gray';
+        if (item.createdAt) date.dateTime = item.createdAt;
+        date.textContent = item.date;
+
+        const message = document.createElement('p');
+        message.className = 'mt-3 whitespace-pre-line break-words text-xs leading-relaxed text-deep-slate/90 sm:text-sm';
+        message.textContent = item.message;
+
+        card.append(header, date, message);
+        listEl.appendChild(card);
+      });
+    }
+
+    function filterHostGuestbook(query) {
+      hostMessageSearch = query;
+      renderHostGuestbookFromCache(false);
+    }
+
+    function updateHostSelectionUi() {
+      const visibleIds = [...document.querySelectorAll('#host-tbody tr[data-rsvp-id]')]
+        .map(row => row.dataset.rsvpId);
+      const selectedVisibleCount = visibleIds.filter(id => selectedRsvpIds.has(id)).length;
+      const selectAll = document.getElementById('host-select-all');
+      selectAll.checked = visibleIds.length > 0 && selectedVisibleCount === visibleIds.length;
+      selectAll.indeterminate = selectedVisibleCount > 0 && selectedVisibleCount < visibleIds.length;
+
+      const bulkButton = document.getElementById('host-bulk-delete');
+      const selectionCount = selectedRsvpIds.size;
+      bulkButton.textContent = `Delete (${selectionCount})`;
+      if (selectionCount > 0) {
+        if (bulkButton.classList.contains('hidden')) {
+          bulkButton.classList.add('host-bulk-delete');
+          bulkButton.classList.remove('hidden');
+          bulkButton.addEventListener('animationend', () => bulkButton.classList.remove('host-bulk-delete'), { once: true });
+        }
+      } else {
+        bulkButton.classList.add('hidden');
+        bulkButton.classList.remove('host-bulk-delete');
+      }
+    }
+
+    function toggleAllHostRows(checked) {
+      document.querySelectorAll('#host-tbody tr[data-rsvp-id]').forEach(row => {
+        const checkbox = row.querySelector('input[type="checkbox"]');
+        const id = row.dataset.rsvpId;
+        checkbox.checked = checked;
+        if (checked) selectedRsvpIds.add(id);
+        else selectedRsvpIds.delete(id);
+      });
+      updateHostSelectionUi();
+    }
+
+    function openSingleDeleteConfirmation(id, type) {
+      openDeleteConfirmation([String(id)], type || 'rsvp');
+    }
+
+    function openBulkDeleteConfirmation() {
+      openDeleteConfirmation([...selectedRsvpIds]);
+    }
+
+    function openDeleteConfirmation(ids, type) {
+      pendingDeleteType = type === 'message' ? 'message' : 'rsvp';
+      const records = pendingDeleteType === 'message' ? cachedHostGuestbookMessages : cachedRsvps;
+      pendingDeleteIds = ids.filter(id => records.some(item => String(item.id) === id));
+      if (!pendingDeleteIds.length) return;
+
+      const modal = document.getElementById('host-delete-modal');
+      const title = document.getElementById('host-delete-title');
+      const message = document.getElementById('host-delete-message');
+      const count = pendingDeleteIds.length;
+      const itemName = pendingDeleteType === 'message' ? 'guest book message' : 'RSVP';
+      const pluralItemName = pendingDeleteType === 'message' ? 'guest book messages' : 'RSVPs';
+      title.textContent = count === 1 ? `Delete ${itemName}?` : `Delete ${count} ${pluralItemName}?`;
+      message.textContent = count === 1
+        ? `This ${itemName} will be permanently deleted. This action cannot be undone.`
+        : `${count} ${pluralItemName} will be permanently deleted. This action cannot be undone.`;
+      document.getElementById('host-delete-error').classList.add('hidden');
+      document.getElementById('host-delete-confirm').disabled = false;
+      document.getElementById('host-delete-cancel').disabled = false;
+      document.getElementById('host-delete-confirm').textContent = count === 1
+        ? (pendingDeleteType === 'message' ? 'Delete Message' : 'Delete RSVP')
+        : `Delete ${count}`;
+      deleteModalReturnFocus = document.activeElement;
+      modal.classList.remove('hidden');
+      document.getElementById('host-delete-cancel').focus();
+    }
+
+    function closeDeleteConfirmation() {
+      if (document.getElementById('host-delete-confirm').disabled) return;
+      document.getElementById('host-delete-modal').classList.add('hidden');
+      pendingDeleteIds = [];
+      pendingDeleteType = 'rsvp';
+      if (deleteModalReturnFocus && deleteModalReturnFocus.isConnected && typeof deleteModalReturnFocus.focus === 'function') deleteModalReturnFocus.focus();
+    }
+
+    function getHostDeleteErrorText(error) {
+      if (error && typeof error.message === 'string') {
+        return `Supabase${error.code ? ` (${error.code})` : ''}: ${error.message}`;
+      }
+      return 'Supabase returned no deleted rows. Check that the signed-in host UUID matches the DELETE policy and that the selected record IDs still exist.';
+    }
+
+    async function confirmHostDelete() {
+      const confirmButton = document.getElementById('host-delete-confirm');
+      const cancelButton = document.getElementById('host-delete-cancel');
+      const errorMessage = document.getElementById('host-delete-error');
+      const isMessage = pendingDeleteType === 'message';
+      const items = isMessage ? cachedHostGuestbookMessages : cachedRsvps;
+      const itemsToDelete = items.filter(item => pendingDeleteIds.includes(String(item.id)));
+      const itemName = isMessage ? 'message' : 'RSVP';
+      if (!supabaseClient || !itemsToDelete.length) {
+        errorMessage.textContent = !supabaseClient
+          ? 'Supabase is not configured. Check the project URL and publishable key.'
+          : `No selected ${itemName} IDs were found in the current list. Refresh the list and try again.`;
+        errorMessage.classList.remove('hidden');
+        return;
+      }
+
+      confirmButton.disabled = true;
+      cancelButton.disabled = true;
+      confirmButton.textContent = 'Deleting...';
+      errorMessage.classList.add('hidden');
+
+      const ids = itemsToDelete.map(item => item.id);
+      let deleteResult;
+      try {
+        deleteResult = await supabaseClient
+          .from(isMessage ? 'guestbook_messages' : 'rsvps')
+          .delete()
+          .in('id', ids)
+          .select('id');
+      } catch (error) {
+        console.error(`Supabase ${isMessage ? 'guestbook message' : 'RSVP'} delete request failed:`, error);
+        errorMessage.textContent = getHostDeleteErrorText(error);
+        errorMessage.classList.remove('hidden');
+        confirmButton.disabled = false;
+        cancelButton.disabled = false;
+        confirmButton.textContent = itemsToDelete.length === 1
+          ? (isMessage ? 'Delete Message' : 'Delete RSVP')
+          : `Delete ${itemsToDelete.length}`;
+        return;
+      }
+
+      const { data, error } = deleteResult;
+      if (error || !data || !data.length) {
+        console.error(`Supabase ${isMessage ? 'guestbook' : 'RSVP'} delete failed:`, error || new Error('No rows were deleted.'));
+        errorMessage.textContent = getHostDeleteErrorText(error);
+        errorMessage.classList.remove('hidden');
+        confirmButton.disabled = false;
+        cancelButton.disabled = false;
+        confirmButton.textContent = itemsToDelete.length === 1
+          ? (isMessage ? 'Delete Message' : 'Delete RSVP')
+          : `Delete ${itemsToDelete.length}`;
+        return;
+      }
+
+      const deletedIdSet = new Set(data.map(item => String(item.id)));
+      const rows = document.querySelectorAll(isMessage
+        ? '#host-message-list [data-guestbook-id]'
+        : '#host-tbody tr[data-rsvp-id]');
+      rows.forEach(row => {
+        const rowId = isMessage ? row.dataset.guestbookId : row.dataset.rsvpId;
+        if (deletedIdSet.has(rowId)) row.classList.add('host-row-deleting');
+      });
+      await new Promise(resolve => setTimeout(resolve, 300));
+
+      if (isMessage) {
+        cachedHostGuestbookMessages = cachedHostGuestbookMessages.filter(item => !deletedIdSet.has(String(item.id)));
+      } else {
+        cachedRsvps = cachedRsvps.filter(item => !deletedIdSet.has(String(item.id)));
+        deletedIdSet.forEach(id => selectedRsvpIds.delete(id));
+      }
+      pendingDeleteIds = pendingDeleteIds.filter(id => !deletedIdSet.has(id));
+      if (isMessage) renderHostGuestbookFromCache(true);
+      else renderHostTableFromCache(true);
+      if (pendingDeleteIds.length) {
+        const remainingCount = pendingDeleteIds.length;
+        document.getElementById('host-delete-message').textContent =
+          `${remainingCount} selected ${isMessage ? 'message' : 'RSVP'}${remainingCount === 1 ? '' : 's'} could not be deleted.`;
+        errorMessage.textContent = `Some selected ${isMessage ? 'messages' : 'RSVPs'} were not returned by Supabase. Check the host DELETE policy and refresh the list.`;
+        errorMessage.classList.remove('hidden');
+        confirmButton.disabled = false;
+        cancelButton.disabled = false;
+        confirmButton.textContent = remainingCount === 1
+          ? (isMessage ? 'Delete Message' : 'Delete RSVP')
+          : `Delete ${remainingCount}`;
+        return;
+      }
+
+      document.getElementById('host-delete-modal').classList.add('hidden');
+      pendingDeleteType = 'rsvp';
+      const returnFocus = deleteModalReturnFocus;
+      if (returnFocus && returnFocus.isConnected && typeof returnFocus.focus === 'function') returnFocus.focus();
+      else document.getElementById(isMessage ? 'host-tab-messages' : 'host-select-all').focus();
     }
 
     function downloadCsv() {
@@ -4727,6 +5322,9 @@
         statusEl.className = 'text-center text-xs text-emerald-700';
         statusEl.textContent = 'Your blessing has been shared. Thank you!';
         await renderGuestbook();
+        if (!document.getElementById('host-panel').classList.contains('hidden')) {
+          await renderHostGuestbook();
+        }
       } catch (error) {
         console.error('Supabase guestbook insert failed:', error);
         statusEl.className = 'text-center text-xs text-rose-600';
