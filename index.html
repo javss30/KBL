@@ -4763,10 +4763,17 @@
       renderGuestbook();
 
       // Scroll Reveal Observer
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
-      }, { threshold: 0.12 });
-      document.querySelectorAll('.reveal-section').forEach(sec => obs.observe(sec));
+      // Tall sections (such as the guest book with a long message feed) may
+      // never reach a percentage-based intersection threshold on small screens.
+      // Reveal them as soon as any part enters the viewport instead.
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+        }, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
+        document.querySelectorAll('.reveal-section').forEach(sec => obs.observe(sec));
+      } else {
+        document.querySelectorAll('.reveal-section').forEach(sec => sec.classList.add('visible'));
+      }
 
       // Back to Top Button
       const topBtn = document.getElementById('scroll-top-btn');
